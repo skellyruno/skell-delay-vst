@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "skellyruno/skell-delay-vst",
+  "quick4_commit": "e805e0724ac71ddf58d048eaf4817a8f5660dc99",
+  "inspected_commit": "00b45315b79e194a3775b0f8a689d13ef93914a0",
+  "inspected_cmake_blob": "99ceeac8fc2544d5ffcda196fedb897662dd25f4",
+  "mode": "adapter-needed",
+  "profile": null,
+  "target": null,
+  "option": null,
+  "juce_tag": "8.0.17-security",
+  "verification": "preflight-only; native renderer and exact-revision checks required"
+}
