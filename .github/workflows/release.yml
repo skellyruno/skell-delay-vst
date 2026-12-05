@@ -73,7 +73,7 @@ jobs:
           retention-days: 14
 
       - name: Preserve Windows DSP crash dump
-        if: failure() && runner.os == 'Windows'
+        if: failure() && runner.os == 'Windows' && github.event.repository.private == true
         uses: actions/upload-artifact@v6
         with:
           name: SkellDelay-DSP-CrashDump-Windows
@@ -82,7 +82,7 @@ jobs:
           retention-days: 14
 
       - name: Preserve Windows DSP executable and symbols
-        if: failure() && runner.os == 'Windows'
+        if: failure() && runner.os == 'Windows' && github.event.repository.private == true
         uses: actions/upload-artifact@v6
         with:
           name: SkellDelay-DSP-Debug-Symbols-Windows

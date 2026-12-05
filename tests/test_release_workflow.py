@@ -41,6 +41,14 @@ class ReleaseWorkflowContractTests(unittest.TestCase):
         for name in diagnostic_names:
             step = workflow_step(self.workflow, name)
             self.assertIn("if: failure()", step)
+            if name != "Preserve CTest failure diagnostics":
+                self.assertIn("github.event.repository.private == true", step)
+
+    def test_legacy_manual_windows_artifact_also_requires_private_repository(self):
+        workflow = WORKFLOW_PATH.with_name("build.yml").read_text(encoding="utf-8")
+        upload = workflow.split("name: Upload Windows VST3 Artifact", 1)[1]
+        self.assertIn("github.event.repository.private == true", upload)
+        self.assertIn("uses: actions/upload-artifact@", upload)
 
 
 if __name__ == "__main__":

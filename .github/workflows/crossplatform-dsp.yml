@@ -51,17 +51,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Test VST3 validation shell contract
+        run: python3 -m unittest discover -s tests -p 'test_crossplatform_validation.py'
+
       - name: pluginval (strictness 10)
         shell: bash
         run: |
-          curl -L -o pv.zip "https://github.com/Tracktion/pluginval/releases/latest/download/${{ matrix.pv }}"
+          curl -fLsS -o pv.zip "https://github.com/Tracktion/pluginval/releases/latest/download/${{ matrix.pv }}"
           unzip -q pv.zip
-          VST3=$(find build -name "*.vst3" -maxdepth 6 | head -1)
-          echo "validating $VST3"
-          case "${{ runner.os }}" in
-            Windows) ./pluginval.exe --strictness-level 10 --validate-in-process --skip-gui-tests "$VST3" ;;
-            macOS)   ./pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process "$VST3"
-                     AU=$(find build -name "*.component" -maxdepth 6 | head -1); [ -n "$AU" ] && ./pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process "$AU" ;;
-            Linux)   xvfb-run -a ./pluginval --strictness-level 10 --validate-in-process "$VST3" ;;
-          esac
-
+          bash scripts/validate_crossplatform_vst3.sh "${{ runner.os }}"
